@@ -95,7 +95,7 @@ namespace Tweaks_Fixes
             [HarmonyPatch("Awake")]
             static void AwakePostfix(StorageContainer __instance)
             {
-                if (openSound == null)
+                if (ConfigToEdit.lockerDoorAnim.Value && openSound == null)
                 {
                     openSound = ScriptableObject.CreateInstance<FMODAsset>();
                     openSound.path = "event:/sub/cyclops/locker_open";
@@ -110,6 +110,9 @@ namespace Tweaks_Fixes
             [HarmonyPatch("Open", new Type[] { typeof(Transform) })]
             static void OpenPostfix(StorageContainer __instance, Transform useTransform)
             {
+                if (ConfigToEdit.lockerDoorAnim.Value == false)
+                    return;
+
                 TechTag techTag = __instance.GetComponent<TechTag>();
                 if (techTag)
                 {
@@ -167,6 +170,9 @@ namespace Tweaks_Fixes
             [HarmonyPatch("OnClose")]
             static void OnClosePostfix(StorageContainer __instance)
             {
+                if (ConfigToEdit.lockerDoorAnim.Value == false)
+                    return;
+
                 TechTag techTag = __instance.GetComponent<TechTag>();
                 if (techTag)
                 {
@@ -198,7 +204,7 @@ namespace Tweaks_Fixes
                     }
 
                 }
-                else if (__instance.GetComponent<Fridge>())
+                else if (__instance.TryGetComponent<Fridge>(out _))
                 {
                     Transform door = __instance.transform.Find("geo/marg_props_fridge_door");
                     if (door)

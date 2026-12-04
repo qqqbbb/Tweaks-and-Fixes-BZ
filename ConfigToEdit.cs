@@ -159,6 +159,7 @@ namespace Tweaks_Fixes
         public static ConfigEntry<bool> grassCastShadow;
         public static ConfigEntry<bool> pressShiftToOpenConsole;
         public static ConfigEntry<bool> hints;
+        public static ConfigEntry<bool> lockerDoorAnim;
 
         public static AcceptableValueRange<float> lightIntensityRange = new AcceptableValueRange<float>(0.1f, 1f);
         public static AcceptableValueRange<float> medKitHPperSecondRange = new AcceptableValueRange<float>(0.001f, 100f);
@@ -166,12 +167,13 @@ namespace Tweaks_Fixes
 
         public static void Bind()
         { // “ ” ‛
+            lockerDoorAnim = Main.configToEdit.Bind("VISUAL", "Locker door animatiom", true);
             hints = Main.configToEdit.Bind("UI", "Hints", true, "Blueprint name will be shown when you look at databox. When you look at drillable resource you will be told you need prawn suit to drill it. Battery charger will tell you number of seconds until next charge attempt.");
             pressShiftToOpenConsole = Main.configToEdit.Bind("MISC", "Need to press shift to open command console", true);
             grassCastShadow = Main.configToEdit.Bind("VISUAL", "Grass casts shadow", false, "This will affect performance");
             heatBladeCooks = Main.configToEdit.Bind("TOOLS", "Thermoblade cooks fish on kill", true);
             dontSpawnKnownFragments = Main.configToEdit.Bind("MISC", "Do not spawn fragments for unlocked blueprints", false);
-            noKillParticles = Main.configToEdit.Bind("CREATURES", "No particles when creature dies", false, "No yellow cloud particles will spawn when a creature dies. Game has to be reloaded after changing this. ");
+            noKillParticles = Main.configToEdit.Bind("CREATURES", "Do not spawn blood particles when creature dies", false);
             alwaysShowHealthFoodNunbers = Main.configToEdit.Bind("UI", "Always show numbers inside health, food and temperature meters in UI", false);
             pdaClock = Main.configToEdit.Bind("UI", "Show time and temperature in PDA", true);
             newGameLoot = Main.configToEdit.Bind("DROP POD", "Drop pod items", "FilteredWater 0, NutrientBlock 0, Flare 0", "Items you find in your drop pod when you start a new game. The format is item ID, space, number of items. Every entry is separated by comma.");
@@ -211,14 +213,14 @@ namespace Tweaks_Fixes
             //seamothTakeDamageMinMass = Main.configB.Bind("", "Min mass that can damage seamoth", 5f, "Min mass in kg for objects that can damage seamoth when colliding with it. Works only if 'replaceDealDamageOnImpactScript' setting is true.");
             solarPanelMaxDepth = Main.configToEdit.Bind("BASE", "Solar panel max depth", 250f, "Depth in meters below which solar panel does not produce power.");
 
-            canReplantMelon = Main.configToEdit.Bind("PLANTS", "Can replant melon", true, "If false gel sack and melon can't be replanted.");
+            canReplantMelon = Main.configToEdit.Bind("PLANTS", "Can replant melon", true, "Gel sack and melon can't be replanted if this is false.");
             brinewingAttackColdDamage = Main.configToEdit.Bind("CREATURES", "Brinewing freeze damage", 0, "When this is not 0, brinewing attack will drain your cold meter by this amount instead of freezing you.");
 
             fixTableCoral = Main.configToEdit.Bind("MISC", "Fix table coral", false, "Table coral will always be attached horizontally to rocks and its animation will be disabled if this is true.");
             notRespawningCreatures = Main.configToEdit.Bind("CREATURES", "Not respawning creatures", "TrivalveBlue, TrivalveYellow", "Comma separated list of creature IDs that will not respawn.");
             notRespawningCreaturesIfKilledByPlayer = Main.configToEdit.Bind("CREATURES", "Not respawning creatures if killed by player", "TitanHolefish, BruteShark, Cryptosuchus, SnowStalker, SnowStalkerBaby, RockPuncher, SquidShark", "Comma separated list of creature IDs that will respawn only if killed by another creature.");
             respawnTime = Main.configToEdit.Bind("CREATURES", "Creature respawn time", "", "Number of days it takes a creature to respawn. The format is: creature ID, space, number of days it takes to respawn. By default fish and big creatures respawn in 12 hours, leviathans respawn after 1 day.");
-            warmKelpWater = Main.configToEdit.Bind("SURVIVAL", "Warm kelp water", true, "Water is always warm near kelps. Set this to false to disable it.");
+            warmKelpWater = Main.configToEdit.Bind("SURVIVAL", "Warm kelp water", true, "Water is always warm in kelp forest. Set this to false to disable it.");
             brinicleGrowTimeMult = Main.configToEdit.Bind("MISC", "Brinicle grow time multiplier", 1, "Time it takes a brinicle to grow will be multiplied by this");
             brinicleBreakForNoReason = Main.configToEdit.Bind("MISC", "Brinicles break for no reason", true);
             //replaceDealDamageOnImpactScript = Main.configToEdit.Bind("VEHICLES", "Replace DealDamageOnImpact script", false, "Replace script that handles vehicle collisions.");
@@ -285,7 +287,7 @@ namespace Tweaks_Fixes
             flareFlicker = Main.configToEdit.Bind("TOOLS", "Flare light flickering", true, "");
             propulsionCannonTweaks = Main.configToEdit.Bind("TOOLS", "Propulsion cannon tweaks", true, "Improvements to propulsion cannon UI prompts. Ability ot eat fish you are holding with propulsion cannon. When grabbing and holding table coral with propulsion cannon, you can put it in inventory. Your propulsion cannon will break outcrop when you try to grab it. Propulsion cannon can grab fruits on plants ");
             beaconTweaks = Main.configToEdit.Bind("TOOLS", "Beacon tweaks", true, "You do not have to aim for certain part of a beacon to rename it. You can rename a beacon while holding it in your hands.");
-            flareTweaks = Main.configToEdit.Bind("TOOLS", "Flare tweaks", true, "Tooltip for flare will tell you if it is burnt out. When you look at a dropped flare, you see if it is burnt out. You can light flare and not throw it.");
+            flareTweaks = Main.configToEdit.Bind("TOOLS", "Flare tweaks", true, "Tooltip for flare will tell you if it has burnt out. When you look at a dropped flare, UI will tell you if it has burnt out. You can light flare and not throw it.");
             spawnResourcesWhenDrilling = Main.configToEdit.Bind("TOOLS", "Spawn resources instead of adding them to prawn suit container when drilling", false, "");
             canPickUpContainerWithItems = Main.configToEdit.Bind("MISC", "Can pick up containers with items", false, "");
 

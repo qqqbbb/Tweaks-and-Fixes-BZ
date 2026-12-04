@@ -306,11 +306,11 @@ namespace Tweaks_Fixes
             {
                 LargeWorldEntity_.spawningNearPlayer = true;
                 //AddDebug(__instance.name + " Drop ");
-                if (Tools_Patch.equippedTool.gameObject == __instance.gameObject)
+                if (Tools_Patch.equippedTool && Tools_Patch.equippedTool.gameObject == __instance.gameObject)
                 {
                     Tools_Patch.equippedTool = null;
                 }
-                if (!ConfigToEdit.dropItemsAnywhere.Value)
+                if (ConfigToEdit.dropItemsAnywhere.Value == false)
                     return true;
 
                 if (__instance.inventoryItem != null)

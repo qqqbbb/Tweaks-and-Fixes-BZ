@@ -32,7 +32,7 @@ namespace Tweaks_Fixes
             new PosRotData("bed_covers_omega_danielle(Clone)", new Vector3(float.NaN, -204.2f, float.NaN), default) }},
             {new Vector3Int(-1179, 16, -713), new List<PosRotData>{
             new PosRotData("Starship_work_chair_02(Clone)", new Vector3(-1177.5f, float.NaN, -712.35f), new Vector3(350f, 330f, 90f)),
-            new PosRotData("BarTable_Deco(Clone)", new Vector3(-1179.9f, float.NaN, -714.5f), default) } },
+            new PosRotData("BarTable_Deco(Clone)", new Vector3(-1179.9f, float.NaN, -714.5f)) } },
             {new Vector3Int(-638, -18, 16), new List<PosRotData>{
             new PosRotData("underwater_ice_brinicle_large_01_animated_b(Clone)", new Vector3(float.NaN, -17.4f, float.NaN), default) }},
             {new Vector3Int(-164, 6, -652), new List<PosRotData>{
@@ -54,10 +54,11 @@ namespace Tweaks_Fixes
             {new Vector3Int(36, -131, -485), new List<PosRotData>{
             new PosRotData("rock_medium_01_cluster_c(Clone)", new Vector3(float.NaN, -131.8f, float.NaN), default) }},
             {new Vector3Int(-262, -281, -747), new List<PosRotData>{
-            new PosRotData(null, new Vector3(float.NaN, -283.8f, float.NaN), default) }},
-            //{new Vector3Int(-1264, 34, -563), new List<PosRotData>{
-            //new PosRotData("glacier_cliffs_rock_01_a(Clone)", new Vector3(float.NaN, -131.8f, float.NaN), default) }}, // bad collider
-           
+            new PosRotData(null, new Vector3(float.NaN, -283.8f, float.NaN)) }},
+
+            {new Vector3Int(-1168, 35, -37), new List<PosRotData>{
+            new PosRotData("GlacialBasin_SmallCrater_01(Clone)", new Vector3(float.NaN, float.NaN, -37.7f)) }},
+
             };
 
         static HashSet<string> corals = new HashSet<string>();
@@ -212,6 +213,12 @@ namespace Tweaks_Fixes
             this.name = name;
             this.newPos = newPos;
             this.newRot = newRot;
+        }
+
+        public PosRotData(string name, Vector3 newPos)
+        {
+            this.name = name;
+            this.newPos = newPos;
         }
     }
 

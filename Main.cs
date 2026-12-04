@@ -23,7 +23,7 @@ namespace Tweaks_Fixes
         public const string
             MODNAME = "Tweaks and Fixes",
             GUID = "qqqbbb.subnauticaBZ.tweaksAndFixes",
-            VERSION = "3.11.0";
+            VERSION = "3.12.1";
 
         public static bool baseLightSwitchLoaded = false;
         public static bool visibleLockerInteriorModLoaded = false;
@@ -45,30 +45,15 @@ namespace Tweaks_Fixes
             {
                 //AddDebug("QuitGameAsync " + quitToDesktop);
                 if (!quitToDesktop)
-                    CleanUp();
+                    ResetState();
             }
         }
 
-        //[HarmonyPatch(typeof(Language), "Awake")]
-        class Language_Awake_Patch
-        {
-            static void Postfix(Language __instance)
-            {
-                if (Language.main.currentLanguage == "English")
-                {
-                    //AddDebug("English"); Tooltip_SeaTruckUpgradeHorsePower
-                    //LanguageHandler.SetLanguageLine("Tooltip_Bladderfish", "Unique outer membrane has potential as a natural water filter. Can also be used as a source of oxygen.");
-                    //LanguageHandler.SetTechTypeTooltip(TechType.Bladderfish, "Unique outer membrane has potential as a natural water filter. Provides some oxygen when consumed raw.");
-
-                }
-            }
-        }
-
-        public static void CleanUp()
+        public static void ResetState()
         {
             gameLoaded = false;
-            //AddDebug("CleanUp");
-            //logger.LogDebug("CleanUp !!!");
+            //AddDebug("ResetState");
+            //logger.LogDebug("ResetState !!!");
             QuickSlots_Patch.invChanged = true;
             Crush_Damage.extraCrushDepth = 0;
             Crush_Damage.crushDamageResistance = 0;
@@ -83,16 +68,6 @@ namespace Tweaks_Fixes
             Pickupable_.pickupableStorage_.Clear();
             Base_Light.VehicleDockingBay_Patch.savedPowerStatus.Clear();
             configMain.Load();
-        }
-
-        //[HarmonyPatch(typeof(Player), "Start")]
-        class Player_Start_Patch
-        {
-            static void Finalizer(Player __instance)
-            {
-                //AddDebug("Player Start Finalizer");
-
-            }
         }
 
         public static void LoadedGameSetup()
@@ -209,7 +184,7 @@ namespace Tweaks_Fixes
             WaitScreenHandler.RegisterEarlyLoadTask(MODNAME, task => StartLoadingSetup());
             LanguageHandler.RegisterLocalizationFolder();
             SaveUtils.RegisterOnSaveEvent(SaveData);
-            SaveUtils.RegisterOnQuitEvent(CleanUp);
+            SaveUtils.RegisterOnQuitEvent(ResetState);
             GetLoadedMods();
             ConfigToEdit.ParseConfig();
             options = new OptionsMenu();

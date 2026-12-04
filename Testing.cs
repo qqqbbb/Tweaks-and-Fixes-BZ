@@ -13,11 +13,13 @@ namespace Tweaks_Fixes
 {
     class Testing
     {// purpleVent -29 -79 -861
-     // lava geyser -140 -500   -238 -80 -515
+     // lava geyser -140 -74 -523   -226 -90 -521   -68 -448 -1152 
      // crypto -90 -7 -340
      // spikey trap -351 -351 -325
      // ladder -1274 22 -558   -207 47 -726   -1271 3 -1009   -1086 20 -850
      // IceFruitPlant 74 -4 -39    -639 -11 24
+     // Ice bubbles -1429 -20 -720
+     // BlastingVent  -1339 36 117
      //GameModeManager.GetOption<bool>(GameOption.Hunger)
 
         static GameObject previousTarget;
@@ -738,22 +740,6 @@ namespace Tweaks_Fixes
             public static void GotoLocationPostfix(GotoConsoleCommand __instance)
             {
 
-            }
-        }
-
-        public static void FixTeleportPositions()
-        {
-            //List<TeleportPosition> tps = new List<TeleportPosition>();
-            //Main.logger.LogMessage("Teleport Positions ");
-            foreach (TeleportPosition tp in GotoConsoleCommand.main.data.locations)
-            {
-                //Main.logger.LogMessage($"{tp.name} {tp.position}");
-                //if (tp.name.StartsWith("escapepod"))
-                //tps.Add(tp);
-                if (tp.name == "crashedship1")
-                    tp.position = new Vector3(53, -104, -914);
-                else if (tp.name == "crashedship2")
-                    tp.position = new Vector3(210, -253, -1286);
             }
         }
 

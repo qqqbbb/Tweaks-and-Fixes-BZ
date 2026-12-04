@@ -121,8 +121,10 @@ namespace Tweaks_Fixes
             { "86d65ca5-68d0-4458-99a2-d30450aa9600", new RendererData("tank")},// PrecursorFabricatorBase_PartFabricatorBones 1280 -954 -310
             { "6a53f581-ea65-4e76-9b0d-2386179ff8a4", new RendererData("tank")},// PrecursorFabricatorBase_PartFabricatorSkin 1280 -954 -310
             { "019b6c8f-b289-48e1-aba3-8c34fc83937a", new RendererData("tank")},// PrecursorFabricatorBase_PartFabricatorOrgans 1280 -954 -310
+
             { "bccab6fa-7d5f-437f-86ba-0b2879764657",// Marguerit_Base 75 -376 -911
-            new RendererData("Marguerit_base", new List<string>{"Marguerite_room_rectroom_exterior_and_interior", "BaseLargeRoomWindowSide/LargeRoom_lExteriorWindowSide01Glass_01", "BaseLargeRoomWindowSide/LargeRoom_InteriorWindowSide01Glass_01", "marg_base_large_room_interior_glass" })},
+            new RendererData("Marguerit_base", new List<string>{"Marguerite_room_rectroom_exterior_and_interior", "BaseLargeRoomWindowSide/LargeRoom_lExteriorWindowSide01Glass_01", "BaseLargeRoomWindowSide/LargeRoom_InteriorWindowSide01Glass_01", "marg_base_large_room_interior_glass","marg_props_fridge/marg_props_fridge_door" })},
+
             { "94cddf73-f4c7-41b0-9fd8-a0c5247fc476",// ShipWreck_LargeAquarium 260 -233 -1252
             new RendererData(null, new List<string>{ "high/glass", "Large_Aquarium_generic_room/Large_Aquarium_generic_room_glass_01" })},
             { "ddd8d991-2180-4467-95ea-343896b581af", filtrationMachineGlassData},// ShipWreck_FiltrationMachine 266 -250 -1295 
@@ -170,6 +172,10 @@ namespace Tweaks_Fixes
                 {new RendererData("Interior/Props_Int/Props_RoomRight_Int/biodome_lab_containers_tube_01 (7)") },
                 {new RendererData("Interior/Props_Int/Props_RoomRight_Int/biodome_lab_containers_tube_01 (8)") },
             } },
+        };
+
+        Dictionary<string, string> glassRenderersAllChildren = new Dictionary<string, string> {
+            {"7cca0dea-c31e-49a1-baa7-db9ff8778fa3", "Precursor_artifact_fish_trap" }// Precursor_artifact_fish_trap_group
         };
 
         List<string> fruitPlants = new List<string> {
@@ -264,6 +270,10 @@ namespace Tweaks_Fixes
             {
                 UWE.CoroutineHost.StartCoroutine(FixFragment(kv.Key, kv.Value));
             }
+            foreach (var kv in glassRenderersAllChildren)
+            {
+                UWE.CoroutineHost.StartCoroutine(DisableShadowCastingAllChildren(kv.Key, kv.Value));
+            }
             foreach (string classID in shipWrecks)
             {
                 UWE.CoroutineHost.StartCoroutine(FixShipwreck(classID));
@@ -275,6 +285,21 @@ namespace Tweaks_Fixes
             UWE.CoroutineHost.StartCoroutine(RemoveCollisionTapePlant());
             if (ConfigToEdit.trypophobiaMode.Value)
                 UWE.CoroutineHost.StartCoroutine(DisableHoneyCombPlants());
+        }
+
+        private IEnumerator DisableShadowCastingAllChildren(string classID, string childName)
+        {
+            IPrefabRequest request = PrefabDatabase.GetPrefabAsync(classID);
+            yield return request;
+            GameObject prefab;
+            if (request.TryGetPrefab(out prefab) == false)
+            {
+                Main.logger.LogError("DisableShadowCastingAllChildren No prefab for " + classID);
+                yield break;
+            }
+            List<Transform> children = prefab.transform.FindAllChildren(childName);
+            foreach (Transform child in children)
+                child.DisableShadowCasting();
         }
 
         private IEnumerator FixMargGreenhouseMelons()
