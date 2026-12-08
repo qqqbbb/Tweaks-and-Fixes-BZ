@@ -6,6 +6,7 @@ using System.Text;
 using UnityEngine;
 using UWE;
 using static ErrorMessage;
+using static HandReticle;
 using static Tweaks_Fixes.Storage_Patch;
 
 namespace Tweaks_Fixes
@@ -283,6 +284,7 @@ namespace Tweaks_Fixes
             UWE.CoroutineHost.StartCoroutine(RemoveCollisionTrianglePlant());
             UWE.CoroutineHost.StartCoroutine(RemoveCollisionCyanFlower());
             UWE.CoroutineHost.StartCoroutine(RemoveCollisionTapePlant());
+
             if (ConfigToEdit.trypophobiaMode.Value)
                 UWE.CoroutineHost.StartCoroutine(DisableHoneyCombPlants());
         }
@@ -322,7 +324,7 @@ namespace Tweaks_Fixes
 
         private IEnumerator DisableHoneyCombPlants()
         {
-            List<string> classIDs = new List<string> { "8e29762d-e18b-4304-8c24-c43534b737d1", "82e8005f-be3b-4fcb-a2aa-b9c159bcef0c", "71c45285-5170-4704-93e4-cb668015a5b1" };
+            List<string> classIDs = new List<string> { "8e29762d-e18b-4304-8c24-c43534b737d1", "82e8005f-be3b-4fcb-a2aa-b9c159bcef0c", "71c45285-5170-4704-93e4-cb668015a5b1", "ef9ca323-9e02-4903-991c-eb3e597a279d" };
             foreach (string classID in classIDs)
             {
                 IPrefabRequest request = PrefabDatabase.GetPrefabAsync(classID);
@@ -333,6 +335,7 @@ namespace Tweaks_Fixes
                     Main.logger.LogError("DisableHoneyCombPlants No prefab for " + classID);
                     continue;
                 }
+                //Main.logger.LogError($"DisableHoneyCombPlants {classID} {CraftData.GetTechType(prefab)}");
                 foreach (Transform child in prefab.transform)
                     child.gameObject.SetActive(false);
             }
